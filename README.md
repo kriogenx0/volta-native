@@ -15,9 +15,13 @@ make test
 | Design tokens (accent, radius, sizes, opacities, 150ms motion) | `VoltaTokens`, `VoltaDesign` | `volta_tokens.h` |
 | Buttons: standard, prominent, link, destructive | `.buttonStyle(.volta)`, `.voltaProminent`, `.voltaLink` | `volta_button_create` |
 | Icon button with hover outline | `.buttonStyle(.voltaHover)` | |
-| Checkbox | `.toggleStyle(.voltaCheckbox)` | `volta_checkbox_create` |
-| Text and search fields | `VoltaTextField`, `.voltaField()`, `VoltaSearchField` | `volta_text_field_create`, `volta_search_field_create` |
-| Avatar, chip, flow layout, divider, empty state | `VoltaAvatar`, `VoltaChip`, `VoltaFlowLayout`, `VoltaDivider`, `VoltaEmptyState` | avatar, chip, divider |
+| Checkbox and switch | `.toggleStyle(.voltaCheckbox)`, `.toggleStyle(.voltaSwitch)` | `volta_checkbox_create`, `volta_switch_create` |
+| Text field, text area and search field | `VoltaTextField`, `.voltaField()`, `VoltaTextArea`, `VoltaSearchField` | `volta_text_field_create`, `volta_text_area_create`, `volta_search_field_create` |
+| Segmented control, radio group, select | `VoltaSegmentedControl`, `VoltaRadioGroup`, `VoltaSelect`, `VoltaOption` | `volta_segmented_create`, `volta_radio_group_create`, `volta_select_create` |
+| Badge, status dot, message (neutral, info, success, warning, danger) | `VoltaBadge`, `VoltaStatusDot`, `VoltaMessage`, `VoltaTone` | `volta_badge_create`, `volta_status_dot_create`, `volta_message_create` |
+| Progress bar and spinner | `VoltaProgressBar`, `VoltaSpinner` | `volta_progress_create`, `volta_spinner_create` |
+| Avatar, chip, tag, flow layout, divider, empty state | `VoltaAvatar`, `VoltaChip`, `VoltaTag`, `VoltaFlowLayout`, `VoltaDivider`, `VoltaEmptyState` | avatar, chip, tag, divider |
+| Text label | SwiftUI `Text` | `volta_label_create` |
 | Notes-style rich text editor with HTML export | `RichTextEditor`, `FormattingBar`, `FormatCommands` | |
 | Safe HTML viewer (no JS, strict CSP) | `SafeHTMLView` | |
 | Window behaviour fixes | `WindowChrome` | built into `volta_window_create` |
@@ -28,7 +32,7 @@ make test
 | JUCE theme editor | | `juce/include/volta/VoltaThemeEditor.h` |
 | JUCE knob: name, value, vertical drag, Option for fine, arrows, opt-in scroll, double-click reset, typed values | | `juce/include/volta/VoltaKnob.h` (`volta::Knob`) |
 
-`.voltaControls()` applies the Volta button and checkbox styles to a whole view tree.
+`.voltaControls()` applies the Volta button and checkbox styles to a whole view tree. [docs/features/components.md](docs/features/components.md) lists every component with its Swift and C entry points, gallery section and limits. Icons are SF Symbols names (`Image(systemName:)`).
 
 ## Using it from Swift
 
