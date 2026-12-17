@@ -309,6 +309,12 @@ struct StatusDemo: View {
                 VoltaBadge("Overdue", tone: .danger)
             }
         }
+        DemoGroup("Counts", note: "A number beside a row title, such as messages in a conversation.") {
+            HStack(spacing: 8) {
+                Text("Dana Lee").font(.system(size: 12, weight: .bold))
+                VoltaCount(3, label: "3 messages in conversation")
+            }
+        }
         DemoGroup("Status dots") {
             HStack(spacing: 18) {
                 VoltaStatusDot(.neutral, label: "Idle")
@@ -394,6 +400,14 @@ struct DisplayDemo: View {
                 ForEach(names, id: \.self) { VoltaAvatar(name: $0) }
                 VoltaAvatar(name: "Big Avatar", size: 56)
             }
+        }
+        DemoGroup("List headers", note: "A sidebar section title. Its button appears while the pointer is over the row.") {
+            VStack(alignment: .leading, spacing: 2) {
+                VoltaListHeader("Mailboxes", help: "Add Smart Mailbox") {}
+                VoltaListHeader("Tags", symbol: "gearshape", help: "Edit Tags") {}
+                VoltaListHeader("Accounts")
+            }
+            .frame(width: 220)
         }
         DemoGroup("Chips") {
             HStack(spacing: 7) {

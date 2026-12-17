@@ -23,6 +23,8 @@ make test
 | Window behaviour fixes | `WindowChrome` | built into `volta_window_create` |
 | Knob (drag, arrow keys, double-click reset, typed values; scroll is opt-in) | `VoltaKnob`, `KnobSpec` | |
 | Panel and section label for plugin sections | `.voltaPanel()`, `VoltaSectionLabel` | |
+| Badge and count pill | `VoltaBadge`, `VoltaCount` | |
+| Sidebar section header with a hover-revealed button | `VoltaListHeader` | |
 | Theme: light, dark or system, accent and custom colours, saved as JSON | `VoltaTheme`, `.voltaTheme(_:)`, `VoltaThemePicker`, `VoltaCanvas` | |
 | JUCE look (knobs, sliders, buttons, checkboxes, menus, fields; follows light and dark) | | `juce/include/volta/VoltaLookAndFeel.h` |
 | JUCE theme editor | | `juce/include/volta/VoltaThemeEditor.h` |

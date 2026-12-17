@@ -31,3 +31,46 @@ public struct VoltaSectionLabel: View {
             .accessibilityAddTraits(.isHeader)
     }
 }
+
+/// A section title row for a sidebar or list, with an optional icon button that appears while the pointer is over the row.
+/// It is an ordinary row rather than a list section header, so the system adds no collapse arrow of its own.
+public struct VoltaListHeader: View {
+    let title: String
+    let symbol: String
+    let help: String
+    let action: (() -> Void)?
+    @Environment(\.voltaPalette) private var palette
+    @State private var hovering = false
+
+    public init(_ title: String, symbol: String = "plus", help: String = "", action: (() -> Void)? = nil) {
+        self.title = title
+        self.symbol = symbol
+        self.help = help
+        self.action = action
+    }
+
+    public var body: some View {
+        HStack {
+            Text(title)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(palette.secondary)
+                .textSelection(.disabled)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            if let action {
+                Button(action: action) {
+                    Image(systemName: symbol).font(.system(size: 11)).foregroundStyle(palette.secondary).padding(4)
+                }
+                .buttonStyle(VoltaHoverButtonStyle())
+                .help(help)
+                .accessibilityLabel(help.isEmpty ? title : help)
+                // Hidden until hover but still focusable, so keyboard and VoiceOver users can reach it.
+                .opacity(hovering ? 1 : 0)
+            }
+        }
+        .frame(minHeight: 22)
+        .contentShape(Rectangle())
+        .onHover { hovering = $0 }
+        .animation(VoltaDesign.animation, value: hovering)
+    }
+}

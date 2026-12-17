@@ -49,6 +49,27 @@ public struct VoltaBadge: View {
     }
 }
 
+/// A small count on a faint capsule, such as the number of messages in a conversation. Not clickable.
+public struct VoltaCount: View {
+    let value: Int
+    let label: String?
+
+    /// `label` is read by VoiceOver instead of the bare number, for example "3 messages in conversation".
+    public init(_ value: Int, label: String? = nil) {
+        self.value = value
+        self.label = label
+    }
+
+    public var body: some View {
+        Text(verbatim: "\(value)")
+            .font(.system(size: 10, weight: .semibold))
+            .padding(.horizontal, 5).padding(.vertical, 2)
+            .background(.quaternary, in: Capsule())
+            .textSelection(.disabled)
+            .accessibilityLabel(label ?? "\(value)")
+    }
+}
+
 // MARK: Status dot
 
 /// A small filled circle that marks a row's state, with an optional label after it.
