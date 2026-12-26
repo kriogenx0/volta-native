@@ -5,7 +5,7 @@ The reusable parts of Tracer's interface, for audio plugins and other apps with 
 ## What it does
 
 - **Toolbar** (`Sources/VoltaNative/Toolbar.swift`)
-  - `VoltaIconButton`: a 28pt borderless icon. `help` is its tooltip and VoiceOver name. `isBusy` disables it and shows a spinner over it without changing its size.
+  - `VoltaIconButton`: a 28pt borderless icon. `help` is its tooltip and VoiceOver name. `isBusy` disables it and shows a spinner in place of the icon, without changing its size.
   - `VoltaToolbarDivider`: separates groups of buttons.
   - `.voltaSwitchesLayout(_:atWidth:)`: sets a Boolean when the view is at least that wide. `.voltaCompactLabels(_:)` then shows labels, including a segmented control's, as icons only.
 - **Panels and values** (`PluginControls.swift`)

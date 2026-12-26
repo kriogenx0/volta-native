@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A borderless toolbar icon. The whole square responds, it dims when disabled, and `help` names it for
-/// the tooltip and VoiceOver. While `isBusy`, a spinner sits over it, so the toolbar doesn't shift.
+/// the tooltip and VoiceOver. While `isBusy`, a spinner takes the icon's place, so the toolbar doesn't shift.
 public struct VoltaIconButton: View {
     let symbol: String
     let help: String
@@ -16,7 +16,7 @@ public struct VoltaIconButton: View {
     }
 
     public var body: some View {
-        Button(action: action) { Icon(symbol: symbol) }
+        Button(action: action) { Icon(symbol: symbol).opacity(isBusy ? 0 : 1) }
             .buttonStyle(.voltaHover)
             .disabled(isBusy)
             .overlay {
