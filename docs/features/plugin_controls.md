@@ -34,3 +34,4 @@ The gallery's Plugin controls section shows all of them.
 ## History
 
 - Implemented 2026-12-26, copied from Tracer. The keyboard's dimmed keys come from Tracer's unreleased `claude/project-thread-mlu78q` branch.
+- Verified 2026-12-26 on macOS: every product builds, the tests pass, and the gallery section was drawn offscreen in light and dark mode. Not verified: clicking, dragging, hover, animations and VoiceOver, and the resize corner inside a plugin host.
