@@ -23,6 +23,13 @@ make test
 | Window behaviour fixes | `WindowChrome` | built into `volta_window_create` |
 | Knob (drag, arrow keys, double-click reset, typed values; scroll is opt-in) | `VoltaKnob`, `KnobSpec` | |
 | Panel and section label for plugin sections | `.voltaPanel()`, `VoltaSectionLabel` | |
+| Knob settings from an Audio Unit parameter's unit | `KnobSpec(range:defaultValue:unit:)` | |
+| Collapsible panel | `VoltaDisclosurePanel` | |
+| Toolbar icon button with a busy spinner, toolbar divider | `VoltaIconButton`, `VoltaToolbarDivider` | |
+| Wide and compact layouts | `.voltaSwitchesLayout(_:atWidth:)`, `.voltaCompactLabels(_:)` | |
+| Preset menu, level meter, live readout | `VoltaPresetMenu`, `VoltaLevelMeter`, `VoltaReadout` | |
+| Scale note row, piano keyboard, note names | `VoltaScaleNotes`, `VoltaKeyboard`, `VoltaPitch` | |
+| Plugin window sizing with a resize corner | `VoltaWindowSizer`, `VoltaResizeCorner` | |
 | Badge and count pill | `VoltaBadge`, `VoltaCount` | |
 | Sidebar section header with a hover-revealed button | `VoltaListHeader` | |
 | Theme: light, dark or system, accent and custom colours, saved as JSON | `VoltaTheme`, `.voltaTheme(_:)`, `VoltaThemePicker`, `VoltaCanvas` | |

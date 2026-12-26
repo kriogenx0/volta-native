@@ -1,0 +1,36 @@
+# Plugin controls
+
+The reusable parts of Tracer's interface, for audio plugins and other apps with toolbars and live values. Swift only.
+
+## What it does
+
+- **Toolbar** (`Sources/VoltaNative/Toolbar.swift`)
+  - `VoltaIconButton`: a 28pt borderless icon. `help` is its tooltip and VoiceOver name. `isBusy` disables it and shows a spinner over it without changing its size.
+  - `VoltaToolbarDivider`: separates groups of buttons.
+  - `.voltaSwitchesLayout(_:atWidth:)`: sets a Boolean when the view is at least that wide. `.voltaCompactLabels(_:)` then shows labels, including a segmented control's, as icons only.
+- **Panels and values** (`PluginControls.swift`)
+  - `VoltaDisclosurePanel`: a panel whose title opens and closes it, with an optional accessory that stays visible when closed.
+  - `VoltaPresetMenu`: shows the preset in use, or "Custom" when the settings match none. `VoltaOption.help` gives each preset a tooltip.
+  - `VoltaLevelMeter`: a thin bar for a level in decibels, -60 to 0 by default. The caller polls the level.
+  - `VoltaReadout`: a large value with a line under it, and a dash when there is no value.
+- **Notes** (`Notes.swift`)
+  - `VoltaPitch`: note names (MIDI 60 is C4), black keys, and sets of the 12 notes as a mask (bit 0 = C).
+  - `VoltaScaleNotes`: the 12 notes as buttons, filled where the scale allows them.
+  - `VoltaKeyboard`: a piano keyboard for the side of a note editor, with highlighted and dimmed keys. It only draws.
+- **Knobs** (`AudioUnitKnob.swift`): `KnobSpec(range:defaultValue:unit:)` picks the step, unit and scale from an Audio Unit parameter's unit.
+- **Window size** (`WindowSizer.swift`): `VoltaWindowSizer` remembers a plugin window's size, asks the host to change it, and notices when the host resizes the window itself. `VoltaResizeCorner` is the corner people drag, or double-click to reset. The comment at the top of the file lists the view controller calls it needs.
+
+The gallery's Plugin controls section shows all of them.
+
+## Tests
+
+`Tests/VoltaNativeTests/PluginControlTests.swift`: note names and masks, keyboard rows, meter range, knob units, and window size limits, saving and reset.
+
+## Known limits
+
+- Tracer still uses its own copies of these. Its note editor, bar ruler, and key detection stay in Tracer because they depend on its notes and the host's playhead.
+- There are no C or JUCE versions.
+
+## History
+
+- Implemented 2026-12-26, copied from Tracer. The keyboard's dimmed keys come from Tracer's unreleased `claude/project-thread-mlu78q` branch.

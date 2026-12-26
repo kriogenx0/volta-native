@@ -28,6 +28,7 @@ enum GallerySection: String, CaseIterable, Identifiable {
     case choices = "Switches and choices"
     case status = "Status and progress"
     case knobs = "Knobs and panels"
+    case plugin = "Plugin controls"
     case display = "Avatars and chips"
     case empty = "Empty state"
     case richText = "Rich text"
@@ -44,6 +45,7 @@ enum GallerySection: String, CaseIterable, Identifiable {
         case .choices: return "switch.2"
         case .status: return "gauge.with.dots.needle.33percent"
         case .knobs: return "dial.medium"
+        case .plugin: return "pianokeys"
         case .display: return "person.crop.circle"
         case .empty: return "tray"
         case .richText: return "textformat"
@@ -83,6 +85,7 @@ struct GalleryView: View {
                     case .choices: ScrollView { ChoicesDemo().padding(24) }
                     case .status: ScrollView { StatusDemo().padding(24) }
                     case .knobs: ScrollView { KnobsDemo().padding(24) }
+                    case .plugin: ScrollView { PluginDemo().padding(24) }
                     case .display: ScrollView { DisplayDemo().padding(24) }
                     case .empty: VoltaEmptyState(icon: "tray", title: "Nothing here yet", subtitle: "Views with no content show this instead of a blank pane.")
                     case .richText: RichTextDemo()
@@ -380,6 +383,76 @@ struct KnobsDemo: View {
             }
             .voltaPanel()
             .fixedSize()
+        }
+    }
+}
+
+struct PluginDemo: View {
+    private enum Tool: Hashable { case select, draw }
+
+    @Environment(\.voltaPalette) private var palette
+    @State private var tool = Tool.select
+    @State private var isWide = true
+    @State private var isBusy = false
+    @State private var isExpanded = true
+    @State private var level = -18.0
+    @State private var amount = 50.0
+    @State private var notes: UInt16 = 0b1010_1011_0101  // C major
+    @StateObject private var sizer = VoltaWindowSizer(controller: nil, minimum: NSSize(width: 220, height: 90),
+                                                      standard: NSSize(width: 320, height: 120), key: "galleryResizeCorner")
+
+    private let amountSpec = KnobSpec(range: 0...100, defaultValue: 50, unit: .percent)
+    private let presets = [VoltaOption("Natural", value: 25.0, help: "A light touch"),
+                           VoltaOption("Pop", value: 50.0, help: "Clearly in tune"),
+                           VoltaOption("Robot", value: 100.0, help: "No slides at all")]
+
+    var body: some View {
+        DemoGroup("Toolbar", note: "Icon buttons, dividers, and labels that turn into icons when the window is narrow. The import button shows a spinner while busy.") {
+            HStack(spacing: 8) {
+                VoltaSegmentedControl("Tool", options: [VoltaOption("Select", value: Tool.select, symbol: "cursorarrow"),
+                                                        VoltaOption("Draw", value: Tool.draw, symbol: "pencil")], selection: $tool)
+                    .voltaCompactLabels(!isWide)
+                VoltaToolbarDivider()
+                VoltaIconButton("scissors", help: "Split") {}
+                VoltaIconButton("trash", help: "Delete") {}.disabled(true)
+                VoltaToolbarDivider()
+                VoltaIconButton("square.and.arrow.down", help: "Import", isBusy: isBusy) {
+                    isBusy = true
+                    Task { try? await Task.sleep(for: .seconds(2)); isBusy = false }
+                }
+            }
+            .voltaSwitchesLayout($isWide, atWidth: 560)
+        }
+        DemoGroup("Collapsible panel", note: "The level meter stays visible when the panel is closed.") {
+            VoltaDisclosurePanel("Input", isExpanded: $isExpanded) {
+                VoltaLevelMeter(decibels: level)
+            } content: {
+                VoltaKnob("Level", spec: KnobSpec(range: -60...0, defaultValue: -18, unit: .decibels), value: $level)
+            }
+        }
+        DemoGroup("Preset menu", note: "Shows Custom once the knob no longer matches a preset.") {
+            HStack(spacing: 16) {
+                VoltaPresetMenu("Character", options: presets, current: presets.first { $0.value == amount }?.value) { amount = $0 }
+                VoltaKnob("Amount", spec: amountSpec, value: $amount)
+            }
+        }
+        DemoGroup("Scale notes and keyboard", note: "Click notes to add or remove them. Keys outside the scale are dimmed, and A3 is highlighted.") {
+            VoltaScaleNotes(notes: notes) { notes ^= 1 << $0 }
+            VoltaKeyboard(pitches: 48...72, allowed: notes, highlighted: [57]).frame(height: 25 * 14)
+        }
+        DemoGroup("Readout") {
+            HStack(spacing: 24) {
+                VoltaReadout("A3", detail: "220.0 Hz").frame(width: 140)
+                VoltaReadout(nil, detail: "No pitch detected").frame(width: 140)
+            }
+        }
+        DemoGroup("Resize corner", note: "For plugin windows the host doesn't resize. Drag the corner, or double-click it to reset.") {
+            Text("\(Int(sizer.size.width)) by \(Int(sizer.size.height))")
+                .foregroundStyle(palette.secondary)
+                .frame(width: sizer.size.width, height: sizer.size.height)
+                .overlay(alignment: .bottomTrailing) { VoltaResizeCorner(sizer: sizer) }
+                .overlay(RoundedRectangle(cornerRadius: VoltaDesign.cornerRadius)
+                    .strokeBorder(palette.secondary.opacity(VoltaDesign.boundaryOpacity)).allowsHitTesting(false))
         }
     }
 }

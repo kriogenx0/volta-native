@@ -6,12 +6,15 @@ public struct VoltaOption<Value: Hashable>: Identifiable {
     public let title: String
     public let value: Value
     public let symbol: String?
+    /// What the choice does. Shown as a tooltip by `VoltaPresetMenu`.
+    public let help: String?
     public var id: Value { value }
 
-    public init(_ title: String, value: Value, symbol: String? = nil) {
+    public init(_ title: String, value: Value, symbol: String? = nil, help: String? = nil) {
         self.title = title
         self.value = value
         self.symbol = symbol
+        self.help = help
     }
 }
 

@@ -44,6 +44,9 @@ public enum VoltaTokens {
     public static let sizeProgressHeight: CGFloat = 5.0
     public static let sizeSpinner: CGFloat = 20.0
     public static let sizeTextAreaHeight: CGFloat = 96.0
+    public static let sizeIconButton: CGFloat = 28.0
+    public static let sizeLevelMeterHeight: CGFloat = 4.0
+    public static let sizeKeyboardWidth: CGFloat = 52.0
     public static let spacingControlHorizontal: CGFloat = 14.0
     public static let spacingControlVertical: CGFloat = 6.0
     public static let spacingFieldHorizontal: CGFloat = 10.0
