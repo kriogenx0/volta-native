@@ -29,6 +29,28 @@ Volta-Native is the shared native UI library for macOS apps written in Swift or 
 - Every new component gets a section in the Swift gallery. If C apps need it, add it to the C API and the C gallery too.
 - Components read the accent from `@Environment(\.voltaAccent)` and other colours from `@Environment(\.voltaPalette)`, never `Color.primary`, `Color.secondary` or a hard-coded color, so themes apply.
 
+### Spacing
+
+Volta-Native uses the same six steps as Volta web, in points, plus two small ones for compact Mac controls.
+
+| Size | Use it for |
+| --- | --- |
+| 2, 6 | Inside one compact control only: segments, toolbar buttons, badges, an indicator and its label |
+| 4 | Parts of one thing: a label and its control, a control and its hint or error |
+| 8 | Things used together: an icon and its text, buttons in a row |
+| 12 | Padding in panels, and left and right padding in rows |
+| 16 | Separate items: fields in a form, cards in a grid |
+| 24 | Groups of items; padding in windows, sheets and empty states |
+| 32 | Sections of a window |
+
+- **Use the token when there is one.** Buttons and fields take their padding from `VoltaTokens.spacing*` (`VOLTA_SPACING_*` in C and JUCE). Those four values are set to fit the control heights, so they don't follow the steps. To change one, edit `tokens/tokens.json` and run `make tokens`.
+- **Closer means related.** The space inside a group is always smaller than the space around it.
+- **The parent owns the space between its children.** Set `spacing:` on the stack. A component has no padding outside its own edge; the app that places it decides the space around it.
+- **Nothing between the steps.** No 5, 7, 9, 10 or 14, except a 1 pt nudge for optical alignment.
+- **A state never changes spacing.** Hover, focus, selected and disabled keep the same padding, so nothing moves.
+
+Some older components are still off the steps. Fix a component's spacing when you are already changing it, and check it in the gallery.
+
 ### After changing code
 
 1. `make test`
