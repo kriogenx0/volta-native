@@ -18,6 +18,12 @@ Volta-Native is the shared native UI library for macOS apps written in Swift or 
 - `juce/`: header-only JUCE `LookAndFeel` and `ThemeEditor` (`volta::juce` CMake target) using the same generated tokens.
 - `Sources/VoltaNative/Theme.swift` and `juce/include/volta/VoltaLookAndFeel.h` (`volta::Theme`): the theme model on each side. They share one JSON format (`appearance`, `accent`, `canvas`, `surface`, `text`, each colour as `red`/`green`/`blue` 0–1); change both together. The light and dark palettes come from the `light*` and `dark*` colour tokens, which mirror AppKit's system colours.
 
+### What belongs in Volta-Native
+
+- **No application or business logic.** Volta-Native never holds an app's logic, data or domain: no business rules, workflows, app API calls, real records, or names and copy from one app. Galleries and tests use generic placeholder content.
+- **Shared UI components are welcome.** Moving a reusable component here is encouraged, as long as it carries none of the above. Strip it first: data comes in through parameters and bindings, actions go out through closures or callbacks, and the business part stays in the app.
+- **Ask Alex before adding one.** When a component looks reused, in several apps or several places in one, ask Alex whether to add it to Volta-Native. Don't move it unasked, and don't leave the duplicate unmentioned.
+
 ### Conventions
 
 - Every new component gets a section in the Swift gallery. If C apps need it, add it to the C API and the C gallery too.
