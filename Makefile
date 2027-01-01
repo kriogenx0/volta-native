@@ -2,7 +2,7 @@
 PROJECT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 SWIFT_ENV := CLANG_MODULE_CACHE_PATH="$(PROJECT_DIR)/.build/ModuleCache" SWIFTPM_MODULECACHE_OVERRIDE="$(PROJECT_DIR)/.build/ModuleCache"
 
-.PHONY: setup gallery c-lib c-gallery test tokens clean help rules rules-check
+.PHONY: setup gallery c-lib c-gallery test test-all tokens clean help rules rules-check
 
 setup:
 	@test "$$(uname -s)" = Darwin || { echo "Volta-Native requires macOS."; exit 1; }
@@ -23,6 +23,8 @@ c-gallery: c-lib ## Build and open the C gallery
 
 test: ## Run the test suite
 	@cd "$(PROJECT_DIR)" && $(SWIFT_ENV) swift test --disable-sandbox --cache-path .build/cache
+
+test-all: test ## Every test (there are no long-running ones yet)
 
 tokens: ## Regenerate Swift and C token files from tokens/tokens.json
 	@cd "$(PROJECT_DIR)" && python3 scripts/gen-tokens.py
