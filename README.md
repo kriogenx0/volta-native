@@ -24,6 +24,7 @@ make test
 | Knob (drag, arrow keys, double-click reset, typed values; scroll is opt-in) | `VoltaKnob`, `KnobSpec` | |
 | Panel and section label for plugin sections | `.voltaPanel()`, `VoltaSectionLabel` | |
 | Knob settings from an Audio Unit parameter's unit | `KnobSpec(range:defaultValue:unit:)` | |
+| Knob tied to an Audio Unit parameter, in step with host automation | `VoltaParameterKnob`, `VoltaParameter` | |
 | Collapsible panel | `VoltaDisclosurePanel` | |
 | Toolbar icon button with a busy spinner, toolbar divider | `VoltaIconButton`, `VoltaToolbarDivider` | |
 | Wide and compact layouts | `.voltaSwitchesLayout(_:atWidth:)`, `.voltaCompactLabels(_:)` | |

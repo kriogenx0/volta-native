@@ -18,6 +18,9 @@ The reusable parts of Tracer's interface, for audio plugins and other apps with 
   - `VoltaScaleNotes`: the 12 notes as buttons, filled where the scale allows them.
   - `VoltaKeyboard`: a piano keyboard for the side of a note editor, with highlighted and dimmed keys. It only draws.
 - **Knobs** (`AudioUnitKnob.swift`): `KnobSpec(range:defaultValue:unit:)` picks the step, unit and scale from an Audio Unit parameter's unit.
+- **Parameter knobs** (`ParameterKnob.swift`)
+  - `VoltaParameter`: an `AUParameter` SwiftUI can watch. Setting its value tells the host, and the host's changes update it. Pass the plugin's default value, because Audio Units don't report one.
+  - `VoltaParameterKnob`: a `VoltaKnob` for a `VoltaParameter`. Its name, range and unit come from the parameter. `onEdit` runs when the person turns it, not when the host does.
 - **Window size** (`WindowSizer.swift`): `VoltaWindowSizer` remembers a plugin window's size, asks the host to change it, and notices when the host resizes the window itself. `VoltaResizeCorner` is the corner people drag, or double-click to reset. The comment at the top of the file lists the view controller calls it needs.
 
 The gallery's Plugin controls section shows all of them.
@@ -26,9 +29,12 @@ The gallery's Plugin controls section shows all of them.
 
 `Tests/VoltaNativeTests/PluginControlTests.swift`: note names and masks, keyboard rows, meter range, knob units, and window size limits, saving and reset.
 
+`Tests/VoltaNativeTests/ParameterKnobTests.swift`: reading the parameter's settings, telling the host, following the host, and letting go of the parameter.
+
 ## Known limits
 
 - Tracer still uses its own copies of these. Its note editor, bar ruler, and key detection stay in Tracer because they depend on its notes and the host's playhead.
+- `VoltaParameterKnob` doesn't tell the host when a drag starts and ends, so hosts that record automation by touch see only the values.
 - There are no C or JUCE versions.
 
 ## History

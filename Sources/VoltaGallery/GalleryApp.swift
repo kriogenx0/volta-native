@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import AudioToolbox
 import VoltaNative
 
 /// A small app that shows every Volta-Native component, so changes can be checked by eye in light and dark mode.
@@ -401,6 +402,10 @@ struct PluginDemo: View {
     @StateObject private var sizer = VoltaWindowSizer(controller: nil, minimum: NSSize(width: 220, height: 90),
                                                       standard: NSSize(width: 320, height: 120), key: "galleryResizeCorner")
 
+    @StateObject private var shift = VoltaParameter(AUParameterTree.createParameter(
+        withIdentifier: "shift", name: "Shift", address: 0, min: -12, max: 12, unit: .relativeSemiTones,
+        unitName: nil, flags: [.flag_IsReadable, .flag_IsWritable], valueStrings: nil, dependentParameters: nil), defaultValue: 0)
+
     private let amountSpec = KnobSpec(range: 0...100, defaultValue: 50, unit: .percent)
     private let presets = [VoltaOption("Natural", value: 25.0, help: "A light touch"),
                            VoltaOption("Pop", value: 50.0, help: "Clearly in tune"),
@@ -435,6 +440,9 @@ struct PluginDemo: View {
                 VoltaPresetMenu("Character", options: presets, current: presets.first { $0.value == amount }?.value) { amount = $0 }
                 VoltaKnob("Amount", spec: amountSpec, value: $amount)
             }
+        }
+        DemoGroup("Parameter knob", note: "Tied to an Audio Unit parameter, which gives it its name, range and unit. It follows the host's automation.") {
+            VoltaParameterKnob(shift)
         }
         DemoGroup("Scale notes and keyboard", note: "Click notes to add or remove them. Keys outside the scale are dimmed, and A3 is highlighted.") {
             VoltaScaleNotes(notes: notes) { notes ^= 1 << $0 }
