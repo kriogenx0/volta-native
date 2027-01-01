@@ -41,3 +41,4 @@ The gallery's Plugin controls section shows all of them.
 
 - Implemented 2026-12-26, copied from Tracer. The keyboard's dimmed keys come from Tracer's unreleased `claude/project-thread-mlu78q` branch.
 - Verified 2026-12-26 on macOS: every product builds, the tests pass, and the gallery section was drawn offscreen in light and dark mode. Not verified: clicking, dragging, hover, animations and VoiceOver, and the resize corner inside a plugin host.
+- Added 2027-01-01: the parameter knob, from Tracer. Verified on macOS: the build and tests pass, and it draws the same as `VoltaKnob` in light and dark mode. Not verified: dragging, typing a value, and a real plugin host.
